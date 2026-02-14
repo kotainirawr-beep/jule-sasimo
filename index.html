@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Untuk Kamu ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffc0cb, #4a0000); 
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            touch-action: manipulation;
+        }
+
+        /* Latar Belakang Love & Glitter */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.6;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) scale(0); opacity: 0; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        /* Kotak Surat */
+        .container {
+            text-align: center;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 25px;
+            border-radius: 25px;
+            border: 2px solid rgba(255, 192, 203, 0.5);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            width: 85%;
+            max-width: 350px;
+        }
+
+        h1 { color: #fff; font-size: 22px; margin-bottom: 10px; text-shadow: 0 0 10px #ff69b4; }
+
+        #game-button {
+            background-color: #800000;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            transition: 0.2s ease;
+        }
+
+        #surat {
+            display: none;
+            animation: popUp 0.8s ease-out;
+        }
+
+        /* Styling Tulisan Baru */
+        .pesan {
+            font-size: 1rem;
+            color: white;
+            line-height: 1.6;
+            font-weight: 400;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        @keyframes popUp {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-card">
+        <div id="game-section">
+            <h1>Klik aku yaap ❤️</h1>
+            <p style="color: #ffe4e1; font-size: 13px;">tangkep tombolnya kalo bisa wlee...</p>
+            <br>
+            <button id="game-button" onmouseover="pindahTombol()" onclick="bukaSurat()">Klik Di Sini</button>
+        </div>
+
+        <div id="surat">
+            <h1>Happy Valentine day. 💖</h1>
+            <p class="pesan">
+                bukan yang gimana-gimana sih, cuma mau bilang makasih karena kamu selalu jadi orang yang bisa diajak cerita tanpa ribet. <br><br>
+                ga pacaran tapi deketnya dapet, yaudah nikmatin aja. semoga hari ini kamu bahagia ya.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Membuat efek partikel love melayang
+        function createParticles() {
+            const symbols = ['💐', '✨', '😻', '🤍'];
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            p.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.fontSize = (Math.random() * 15 + 10) + 'px';
+            p.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 5000);
+        }
+        setInterval(createParticles, 300);
+
+        // Logika game tombol kabur (jarak terbatas agar mudah di HP)
+        let count = 0;
+        function pindahTombol() {
+            if (count < 4) {
+                const btn = document.getElementById('game-button');
+                const moveX = (Math.random() - 0.5) * 150; 
+                const moveY = (Math.random() - 0.5) * 150;
+                btn.style.position = 'relative';
+                btn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+                count++;
+            } else {
+                document.getElementById('game-button').style.transform = `translate(0, 0)`;
+            }
+        }
+
+        // Fungsi membuka surat
+        function bukaSurat() {
+            document.getElementById('game-section').style.display = 'none';
+            document.getElementById('surat').style.display = 'block';
+            document.getElementById('main-card').style.background = "rgba(74, 0, 0, 0.7)"; 
+        }
+    </script>
+</body>
+</html>
